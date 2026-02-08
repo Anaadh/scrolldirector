@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 400px;
+      padding: 10px;
+      font-family: sans-serif;
+    }
+
+    button {
+      width: 100%;
+      margin-bottom: 5px;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .point {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 5px;
+      align-items: center;
+    }
+
+    input {
+      width: 60px;
+      padding: 5px;
+    }
+
+    #list {
+      margin-bottom: 15px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <h3>Scroll Director</h3>
+  <button id="addPoint">📍 Record Current Position</button>
+  <div id="list"></div>
+  <hr>
+  <div id="status" style="height: 20px; font-size: 12px; color: #333; margin-bottom: 5px; text-align: center;"></div>
+
+  <details style="margin-bottom: 10px; border:1px solid #ddd; padding:5px; border-radius:5px;">
+    <summary style="cursor: pointer; font-size: 13px; font-weight: bold; outline: none;">🔄 Flow Management</summary>
+    <div style="margin-top: 10px;">
+      <div style="display: flex; gap: 5px; margin-bottom: 5px;">
+        <input type="text" id="flowName" placeholder="Flow Name" list="flowList" style="flex-grow: 1; padding: 5px;">
+        <datalist id="flowList"></datalist>
+        <button id="deleteFlow" style="background: #E91E63; color: white; width: auto; padding: 0 10px;"
+          title="Delete Flow">🗑️</button>
+      </div>
+      <div style="display: flex; gap: 5px;">
+        <button id="saveFlow" style="background: #2196F3; color: white;">💾 Save</button>
+        <button id="loadFlow" style="background: #FF9800; color: white;">📂 Load</button>
+      </div>
+
+      <div style="margin-top: 8px; font-size: 12px; border-top: 1px dashed #ccc; padding-top: 5px;">
+        <button id="exportFlow">📤 Export JSON</button>
+        <button id="importFlowBtn">📥 Import JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display: none;">
+      </div>
+    </div>
+  </details>
+  <label style="display: flex; align-items: center; margin-bottom: 10px; font-size: 14px;">
+    <input type="checkbox" id="refreshToggle" style="width: auto; margin-right: 8px;"> Refresh Page on Start
+  </label>
+  <button id="play" style="background: #4CAF50; color: white; font-weight: bold;">▶ PLAY SCENE</button>
+  <button id="clear" style="background: #f44336; color: white;">✖ Clear All</button>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
